@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Essenza Estética Avançada - Beleza natural com tecnologia e cuidado
+    </title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#D4B88C", secondary: "#F8D7D0" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+
+      body {
+          font-family: 'Poppins', sans-serif;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+          font-family: 'Playfair Display', serif;
+      }
+
+      .header-scrolled {
+          background-color: white;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .before-after-slider {
+          position: relative;
+          overflow: hidden;
+      }
+
+      .before-after-slider .before,
+      .before-after-slider .after {
+          position: absolute;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          transition: all 0.3s ease;
+      }
+
+      .before-after-slider .before {
+          left: 0;
+          z-index: 1;
+      }
+
+      .before-after-slider .after {
+          right: 0;
+          z-index: 2;
+          clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+      }
+
+      .slider-handle {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: 2px;
+          background: #fff;
+          z-index: 3;
+          cursor: ew-resize;
+      }
+
+      .slider-handle::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 40px;
+          height: 40px;
+          background: #fff;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .slider-handle::after {
+          content: '↔';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          color: #D4B88C;
+          font-size: 20px;
+          font-weight: bold;
+      }
+
+      .custom-checkbox {
+          appearance: none;
+          width: 20px;
+          height: 20px;
+          border: 2px solid #D4B88C;
+          border-radius: 4px;
+          margin-right: 8px;
+          position: relative;
+          cursor: pointer;
+          transition: all 0.2s ease;
+      }
+
+      .custom-checkbox:checked {
+          background-color: #D4B88C;
+      }
+
+      .custom-checkbox:checked::after {
+          content: '✓';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          color: white;
+          font-size: 14px;
+      }
+
+      .treatment-card {
+          transition: all 0.3s ease;
+      }
+
+      .treatment-card:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .team-member {
+          transition: all 0.3s ease;
+          overflow: hidden;
+      }
+
+      .team-member:hover .team-overlay {
+          opacity: 1;
+          transform: translateY(0);
+      }
+
+      .team-overlay {
+          opacity: 0;
+          transform: translateY(20px);
+          transition: all 0.3s ease;
+      }
+
+      .custom-input {
+          border: 1px solid #E5D3C8;
+          transition: all 0.3s ease;
+      }
+
+      .custom-input:focus {
+          border-color: #D4B88C;
+          box-shadow: 0 0 0 2px rgba(212, 184, 140, 0.2);
+          outline: none;
+      }
+
+      .custom-select {
+          appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23D4B88C'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 10px center;
+          background-size: 20px;
+      }
+
+      .whatsapp-button {
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          z-index: 999;
+          transition: all 0.3s ease;
+      }
+
+      .whatsapp-button:hover {
+          transform: scale(1.1);
+      }
+
+      .fade-in {
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in.visible {
+          opacity: 1;
+          transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <!-- Header -->
+    <header
+      id="header"
+      class="fixed w-full top-0 left-0 z-50 transition-all duration-300 bg-transparent"
+    >
+      <div
+        class="container mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <a href="#" class="text-3xl font-['Pacifico'] text-primary">Essenza</a>
+
+        <nav class="hidden md:flex items-center space-x-8">
+          <a
+            href="#home"
+            class="text-white hover:text-primary transition-colors duration-300 font-medium"
+            >Início</a
+          >
+          <a
+            href="#treatments"
+            class="text-white hover:text-primary transition-colors duration-300 font-medium"
+            >Tratamentos</a
+          >
+          <a
+            href="#results"
+            class="text-white hover:text-primary transition-colors duration-300 font-medium"
+            >Resultados</a
+          >
+          <a
+            href="#team"
+            class="text-white hover:text-primary transition-colors duration-300 font-medium"
+            >Equipe</a
+          >
+          <a
+            href="#contact"
+            class="text-white hover:text-primary transition-colors duration-300 font-medium"
+            >Contato</a
+          >
+          <a
+            href="#booking"
+            class="bg-primary text-white px-6 py-2 !rounded-button whitespace-nowrap hover:bg-opacity-90 transition-all duration-300 font-medium"
+            >Agendar</a
+          >
+        </nav>
+
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-white w-10 h-10 flex items-center justify-center"
+        >
+          <i class="ri-menu-line ri-2x"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white absolute top-full left-0 w-full shadow-lg"
+      >
+        <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+          <a
+            href="#home"
+            class="text-gray-800 hover:text-primary transition-colors duration-300 font-medium"
+            >Início</a
+          >
+          <a
+            href="#treatments"
+            class="text-gray-800 hover:text-primary transition-colors duration-300 font-medium"
+            >Tratamentos</a
+          >
+          <a
+            href="#results"
+            class="text-gray-800 hover:text-primary transition-colors duration-300 font-medium"
+            >Resultados</a
+          >
+          <a
+            href="#team"
+            class="text-gray-800 hover:text-primary transition-colors duration-300 font-medium"
+            >Equipe</a
+          >
+          <a
+            href="#contact"
+            class="text-gray-800 hover:text-primary transition-colors duration-300 font-medium"
+            >Contato</a
+          >
+          <a
+            href="#booking"
+            class="bg-primary text-white px-6 py-2 !rounded-button whitespace-nowrap hover:bg-opacity-90 transition-all duration-300 font-medium text-center"
+            >Agendar</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center"
+      style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20spa%20setting%20with%20a%20woman%20relaxing%20in%20a%20clean%20white%20environment%2C%20soft%20lighting%2C%20minimalist%20luxury%20aesthetic%2C%20pastel%20colors%2C%20rose%20gold%20accents%2C%20beauty%20treatment%20ambiance%2C%20high-end%20skincare%20clinic%20atmosphere%2C%20serene%20and%20peaceful&width=1920&height=1080&seq=1&orientation=landscape'); background-size: cover; background-position: center;"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"
+      ></div>
+      <div class="container mx-auto px-6 py-20 relative z-10">
+        <div class="max-w-xl fade-in">
+          <h1
+            class="text-5xl md:text-6xl font-bold text-white leading-tight mb-6"
+          >
+            Beleza natural com tecnologia e cuidado
+          </h1>
+          <p class="text-xl text-white/90 mb-8">
+            Descubra o equilíbrio perfeito entre ciência e beleza na Essenza
+            Estética Avançada. Tratamentos personalizados para realçar sua
+            beleza natural.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#booking"
+              class="bg-primary text-white px-8 py-3 !rounded-button whitespace-nowrap hover:bg-opacity-90 transition-all duration-300 font-medium text-center"
+              >Agendar avaliação gratuita</a
+            >
+            <a
+              href="#treatments"
+              class="bg-transparent border-2 border-white text-white px-8 py-3 !rounded-button whitespace-nowrap hover:bg-white hover:text-gray-900 transition-all duration-300 font-medium text-center"
+              >Ver tratamentos</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section id="treatments" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">
+            Nossos Tratamentos
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Oferecemos uma variedade de tratamentos estéticos avançados,
+            combinando tecnologia de ponta e expertise profissional para
+            resultados excepcionais.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Treatment 1 -->
+          <div
+            class="treatment-card bg-white rounded-lg shadow-md overflow-hidden fade-in"
+          >
+            <div
+              class="h-64 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=facial%20cleansing%20treatment%20in%20a%20luxury%20spa%20setting%2C%20clean%20white%20background%2C%20soft%20lighting%2C%20beauty%20skincare%20procedure%2C%20professional%20esthetician%20hands%2C%20close-up%20of%20facial%20treatment%2C%20high-end%20clinic%20environment%2C%20minimalist%20aesthetic&width=600&height=400&seq=2&orientation=landscape'); background-size: cover; background-position: center;"
+            ></div>
+            <div class="p-6">
+              <div
+                class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="ri-face-fill text-primary ri-lg"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">
+                Limpeza de Pele
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Tratamento profundo que remove impurezas, desobstrui os poros e
+                revitaliza a pele, deixando-a radiante e saudável.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                Saiba mais
+                <i class="ri-arrow-right-line ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Treatment 2 -->
+          <div
+            class="treatment-card bg-white rounded-lg shadow-md overflow-hidden fade-in"
+          >
+            <div
+              class="h-64 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=botox%20injection%20procedure%20in%20luxury%20clinic%2C%20dermatologist%20hands%20with%20syringe%2C%20anti-aging%20treatment%2C%20close-up%20of%20cosmetic%20procedure%2C%20elegant%20medical%20setting%2C%20soft%20lighting%2C%20white%20clinical%20environment%2C%20professional%20beauty%20treatment&width=600&height=400&seq=3&orientation=landscape'); background-size: cover; background-position: center;"
+            ></div>
+            <div class="p-6">
+              <div
+                class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="ri-syringe-line text-primary ri-lg"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">
+                Botox e Preenchimentos
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Procedimentos minimamente invasivos que suavizam linhas de
+                expressão e restauram o volume facial para um aspecto mais
+                jovem.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                Saiba mais
+                <i class="ri-arrow-right-line ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Treatment 3 -->
+          <div
+            class="treatment-card bg-white rounded-lg shadow-md overflow-hidden fade-in"
+          >
+            <div
+              class="h-64 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=laser%20hair%20removal%20procedure%20in%20luxury%20spa%2C%20close-up%20of%20professional%20laser%20equipment%20on%20skin%2C%20modern%20beauty%20technology%2C%20elegant%20clinical%20setting%2C%20soft%20lighting%2C%20minimalist%20aesthetic%2C%20high-end%20beauty%20treatment&width=600&height=400&seq=4&orientation=landscape'); background-size: cover; background-position: center;"
+            ></div>
+            <div class="p-6">
+              <div
+                class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="ri-flashlight-line text-primary ri-lg"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">
+                Depilação a Laser
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Tecnologia avançada que elimina os pelos de forma duradoura,
+                proporcionando uma pele lisa e macia por muito mais tempo.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                Saiba mais
+                <i class="ri-arrow-right-line ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Treatment 4 -->
+          <div
+            class="treatment-card bg-white rounded-lg shadow-md overflow-hidden fade-in"
+          >
+            <div
+              class="h-64 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=facial%20harmonization%20procedure%20in%20luxury%20clinic%2C%20aesthetic%20doctor%20examining%20female%20patient%20face%2C%20facial%20contouring%20treatment%2C%20elegant%20medical%20setting%2C%20soft%20lighting%2C%20professional%20beauty%20procedure%2C%20high-end%20clinic%20environment&width=600&height=400&seq=5&orientation=landscape'); background-size: cover; background-position: center;"
+            ></div>
+            <div class="p-6">
+              <div
+                class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="ri-shape-line text-primary ri-lg"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">
+                Harmonização Facial
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Conjunto de procedimentos que equilibram as proporções faciais,
+                realçando a beleza natural e a simetria do rosto.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                Saiba mais
+                <i class="ri-arrow-right-line ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Treatment 5 -->
+          <div
+            class="treatment-card bg-white rounded-lg shadow-md overflow-hidden fade-in"
+          >
+            <div
+              class="h-64 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=body%20contouring%20treatment%20in%20luxury%20spa%2C%20aesthetic%20weight%20loss%20procedure%2C%20modern%20slimming%20technology%2C%20elegant%20clinical%20setting%2C%20soft%20lighting%2C%20professional%20applying%20treatment%20to%20female%20client%2C%20high-end%20beauty%20clinic&width=600&height=400&seq=6&orientation=landscape'); background-size: cover; background-position: center;"
+            ></div>
+            <div class="p-6">
+              <div
+                class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="ri-body-scan-line text-primary ri-lg"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">
+                Emagrecimento Estético
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Tratamentos avançados que combatem a gordura localizada,
+                celulite e flacidez, modelando o corpo de forma não invasiva.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                Saiba mais
+                <i class="ri-arrow-right-line ml-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Treatment 6 -->
+          <div
+            class="treatment-card bg-white rounded-lg shadow-md overflow-hidden fade-in"
+          >
+            <div
+              class="h-64 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=facial%20rejuvenation%20treatment%20in%20luxury%20spa%2C%20anti-aging%20procedure%2C%20professional%20applying%20serum%20to%20female%20client%20face%2C%20elegant%20clinical%20setting%2C%20soft%20lighting%2C%20high-end%20beauty%20clinic%2C%20skincare%20technology&width=600&height=400&seq=7&orientation=landscape'); background-size: cover; background-position: center;"
+            ></div>
+            <div class="p-6">
+              <div
+                class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="ri-sun-line text-primary ri-lg"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">
+                Rejuvenescimento Facial
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Combinação de técnicas que estimulam o colágeno, melhoram a
+                textura da pele e reduzem os sinais de envelhecimento.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                Saiba mais
+                <i class="ri-arrow-right-line ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">
+            Resultados Reais
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Conheça as transformações de nossos clientes e descubra o que
+            podemos fazer por você.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          <!-- Before/After Slider 1 -->
+          <div class="fade-in">
+            <div
+              class="before-after-container relative h-96 rounded-lg overflow-hidden shadow-lg"
+            >
+              <div class="before-after-slider w-full h-full">
+                <div
+                  class="before w-full h-full"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=before%20facial%20treatment%2C%20woman%20with%20skin%20problems%2C%20acne%2C%20wrinkles%2C%20uneven%20skin%20tone%2C%20natural%20lighting%2C%20neutral%20background%2C%20clinical%20photography%20style&width=600&height=400&seq=8&orientation=landscape'); background-size: cover; background-position: center;"
+                ></div>
+                <div
+                  class="after w-full h-full"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=after%20facial%20treatment%2C%20same%20woman%20with%20clear%20glowing%20skin%2C%20improved%20complexion%2C%20reduced%20wrinkles%2C%20even%20skin%20tone%2C%20natural%20lighting%2C%20neutral%20background%2C%20clinical%20photography%20style&width=600&height=400&seq=9&orientation=landscape'); background-size: cover; background-position: center;"
+                ></div>
+                <div class="slider-handle"></div>
+              </div>
+              <div
+                class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-4"
+              >
+                <h3 class="text-white text-lg font-bold">
+                  Rejuvenescimento Facial
+                </h3>
+                <p class="text-white/80 text-sm">Após 4 sessões</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Before/After Slider 2 -->
+          <div class="fade-in">
+            <div
+              class="before-after-container relative h-96 rounded-lg overflow-hidden shadow-lg"
+            >
+              <div class="before-after-slider w-full h-full">
+                <div
+                  class="before w-full h-full"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=before%20body%20contouring%20treatment%2C%20woman%20with%20cellulite%20and%20localized%20fat%20on%20thighs%20and%20abdomen%2C%20neutral%20background%2C%20clinical%20photography%20style&width=600&height=400&seq=10&orientation=landscape'); background-size: cover; background-position: center;"
+                ></div>
+                <div
+                  class="after w-full h-full"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=after%20body%20contouring%20treatment%2C%20same%20woman%20with%20reduced%20cellulite%20and%20slimmer%20silhouette%2C%20toned%20thighs%20and%20abdomen%2C%20neutral%20background%2C%20clinical%20photography%20style&width=600&height=400&seq=11&orientation=landscape'); background-size: cover; background-position: center;"
+                ></div>
+                <div class="slider-handle"></div>
+              </div>
+              <div
+                class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-4"
+              >
+                <h3 class="text-white text-lg font-bold">
+                  Emagrecimento Estético
+                </h3>
+                <p class="text-white/80 text-sm">Após 8 sessões</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="fade-in">
+          <h3 class="text-3xl font-bold text-gray-900 text-center mb-12">
+            O que nossos clientes dizem
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <div class="flex items-center mb-4">
+                <div
+                  class="w-16 h-16 rounded-full overflow-hidden mr-4"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=portrait%20of%20elegant%20brazilian%20woman%20in%20her%2030s%2C%20natural%20makeup%2C%20warm%20smile%2C%20professional%20headshot%2C%20neutral%20background&width=200&height=200&seq=12&orientation=squarish'); background-size: cover; background-position: center;"
+                ></div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900">
+                    Isabela Martins
+                  </h4>
+                  <p class="text-sm text-gray-500">38 anos</p>
+                </div>
+              </div>
+              <div class="flex text-primary mb-4">
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+              </div>
+              <p class="text-gray-600 italic">
+                "Os tratamentos da Essenza transformaram minha pele. Depois de
+                anos lutando contra manchas e linhas finas, finalmente encontrei
+                profissionais que realmente entenderam minhas necessidades.
+                Resultados surpreendentes!"
+              </p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <div class="flex items-center mb-4">
+                <div
+                  class="w-16 h-16 rounded-full overflow-hidden mr-4"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=portrait%20of%20elegant%20brazilian%20woman%20in%20her%2040s%2C%20natural%20makeup%2C%20warm%20smile%2C%20professional%20headshot%2C%20neutral%20background&width=200&height=200&seq=13&orientation=squarish'); background-size: cover; background-position: center;"
+                ></div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900">
+                    Renata Oliveira
+                  </h4>
+                  <p class="text-sm text-gray-500">45 anos</p>
+                </div>
+              </div>
+              <div class="flex text-primary mb-4">
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+              </div>
+              <p class="text-gray-600 italic">
+                "A harmonização facial que fiz na Essenza superou todas as
+                minhas expectativas. O resultado foi natural e elegante,
+                exatamente o que eu queria. A equipe é extremamente profissional
+                e atenciosa."
+              </p>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <div class="flex items-center mb-4">
+                <div
+                  class="w-16 h-16 rounded-full overflow-hidden mr-4"
+                  style="background-image: url('https://readdy.ai/api/search-image?query=portrait%20of%20elegant%20brazilian%20woman%20in%20her%2020s%2C%20natural%20makeup%2C%20warm%20smile%2C%20professional%20headshot%2C%20neutral%20background&width=200&height=200&seq=14&orientation=squarish'); background-size: cover; background-position: center;"
+                ></div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900">
+                    Carolina Santos
+                  </h4>
+                  <p class="text-sm text-gray-500">29 anos</p>
+                </div>
+              </div>
+              <div class="flex text-primary mb-4">
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+              </div>
+              <p class="text-gray-600 italic">
+                "Depois de três sessões de depilação a laser, já notei uma
+                diferença incrível! Os pelos estão muito mais finos e em menor
+                quantidade. O ambiente da clínica é acolhedor e os profissionais
+                são extremamente gentis."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Nossa Equipe</h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Conheça os profissionais dedicados a cuidar da sua beleza com
+            expertise e atenção personalizada.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <!-- Team Member 1 -->
+          <div
+            class="team-member relative rounded-lg overflow-hidden shadow-md fade-in"
+          >
+            <div
+              class="h-80 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20female%20dermatologist%20in%20white%20coat%2C%20professional%20portrait%2C%20neutral%20background%2C%20confident%20pose%2C%20warm%20smile%2C%20brazilian%20features&width=400&height=500&seq=15&orientation=portrait'); background-size: cover; background-position: top;"
+            ></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+            >
+              <div class="team-overlay">
+                <h3 class="text-xl font-bold text-white mb-1">
+                  Dra. Amanda Rocha
+                </h3>
+                <p class="text-primary mb-3">Dermatologista</p>
+                <p class="text-white/80 text-sm mb-4">
+                  Especialista em procedimentos estéticos faciais e
+                  rejuvenescimento. Mais de 15 anos de experiência.
+                </p>
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-instagram-line"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-linkedin-line"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4">
+              <h3 class="text-xl font-bold text-gray-900">Dra. Amanda Rocha</h3>
+              <p class="text-primary">Dermatologista</p>
+            </div>
+          </div>
+
+          <!-- Team Member 2 -->
+          <div
+            class="team-member relative rounded-lg overflow-hidden shadow-md fade-in"
+          >
+            <div
+              class="h-80 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20female%20aesthetic%20doctor%20in%20white%20coat%2C%20professional%20portrait%2C%20neutral%20background%2C%20confident%20pose%2C%20warm%20smile%2C%20brazilian%20features&width=400&height=500&seq=16&orientation=portrait'); background-size: cover; background-position: top;"
+            ></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+            >
+              <div class="team-overlay">
+                <h3 class="text-xl font-bold text-white mb-1">
+                  Dra. Beatriz Almeida
+                </h3>
+                <p class="text-primary mb-3">Médica Estética</p>
+                <p class="text-white/80 text-sm mb-4">
+                  Especialista em harmonização facial e preenchimentos. Formação
+                  internacional em técnicas avançadas.
+                </p>
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-instagram-line"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-linkedin-line"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4">
+              <h3 class="text-xl font-bold text-gray-900">
+                Dra. Beatriz Almeida
+              </h3>
+              <p class="text-primary">Médica Estética</p>
+            </div>
+          </div>
+
+          <!-- Team Member 3 -->
+          <div
+            class="team-member relative rounded-lg overflow-hidden shadow-md fade-in"
+          >
+            <div
+              class="h-80 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20female%20esthetician%20in%20white%20uniform%2C%20professional%20portrait%2C%20neutral%20background%2C%20confident%20pose%2C%20warm%20smile%2C%20brazilian%20features&width=400&height=500&seq=17&orientation=portrait'); background-size: cover; background-position: top;"
+            ></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+            >
+              <div class="team-overlay">
+                <h3 class="text-xl font-bold text-white mb-1">
+                  Fernanda Costa
+                </h3>
+                <p class="text-primary mb-3">Esteticista Sênior</p>
+                <p class="text-white/80 text-sm mb-4">
+                  Especialista em tratamentos corporais e faciais. Certificada
+                  em tecnologias estéticas avançadas.
+                </p>
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-instagram-line"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-linkedin-line"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4">
+              <h3 class="text-xl font-bold text-gray-900">Fernanda Costa</h3>
+              <p class="text-primary">Esteticista Sênior</p>
+            </div>
+          </div>
+
+          <!-- Team Member 4 -->
+          <div
+            class="team-member relative rounded-lg overflow-hidden shadow-md fade-in"
+          >
+            <div
+              class="h-80 overflow-hidden"
+              style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20female%20nutritionist%20in%20white%20coat%2C%20professional%20portrait%2C%20neutral%20background%2C%20confident%20pose%2C%20warm%20smile%2C%20brazilian%20features&width=400&height=500&seq=18&orientation=portrait'); background-size: cover; background-position: top;"
+            ></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+            >
+              <div class="team-overlay">
+                <h3 class="text-xl font-bold text-white mb-1">
+                  Dra. Mariana Silva
+                </h3>
+                <p class="text-primary mb-3">Nutricionista</p>
+                <p class="text-white/80 text-sm mb-4">
+                  Especialista em nutrição estética e emagrecimento. Abordagem
+                  personalizada para cada cliente.
+                </p>
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-instagram-line"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+                  >
+                    <i class="ri-linkedin-line"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4">
+              <h3 class="text-xl font-bold text-gray-900">
+                Dra. Mariana Silva
+              </h3>
+              <p class="text-primary">Nutricionista</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentials -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+          <!-- Differential 1 -->
+          <div class="text-center fade-in">
+            <div
+              class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="ri-heart-pulse-line text-primary ri-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Atendimento Humanizado
+            </h3>
+            <p class="text-gray-600">
+              Cada cliente é único e merece um tratamento personalizado. Nossa
+              equipe dedica tempo para entender suas necessidades e objetivos.
+            </p>
+          </div>
+
+          <!-- Differential 2 -->
+          <div class="text-center fade-in">
+            <div
+              class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="ri-microscope-line text-primary ri-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Tecnologia de Ponta
+            </h3>
+            <p class="text-gray-600">
+              Investimos constantemente em equipamentos e técnicas inovadoras
+              para oferecer os tratamentos mais eficazes e seguros do mercado.
+            </p>
+          </div>
+
+          <!-- Differential 3 -->
+          <div class="text-center fade-in">
+            <div
+              class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="ri-leaf-line text-primary ri-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Resultados Naturais
+            </h3>
+            <p class="text-gray-600">
+              Nosso compromisso é realçar sua beleza natural, respeitando suas
+              características e proporcionando resultados harmoniosos e
+              elegantes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-secondary/10">
+      <div class="container mx-auto px-6">
+        <div
+          class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <!-- Form Column -->
+            <div class="p-8 fade-in">
+              <h2 class="text-3xl font-bold text-gray-900 mb-2">
+                Sua transformação começa aqui
+              </h2>
+              <p class="text-gray-600 mb-6">
+                Agende uma avaliação gratuita e descubra o tratamento ideal para
+                você.
+              </p>
+
+              <form id="booking-form">
+                <div class="mb-4">
+                  <label
+                    for="name"
+                    class="block text-gray-700 text-sm font-medium mb-2"
+                    >Nome completo</label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    class="custom-input w-full px-4 py-2 !rounded-button"
+                    placeholder="Digite seu nome completo"
+                    required
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    for="email"
+                    class="block text-gray-700 text-sm font-medium mb-2"
+                    >E-mail</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    class="custom-input w-full px-4 py-2 !rounded-button"
+                    placeholder="Digite seu e-mail"
+                    required
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    for="phone"
+                    class="block text-gray-700 text-sm font-medium mb-2"
+                    >Telefone / WhatsApp</label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    class="custom-input w-full px-4 py-2 !rounded-button"
+                    placeholder="(00) 00000-0000"
+                    required
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    for="treatment"
+                    class="block text-gray-700 text-sm font-medium mb-2"
+                    >Tratamento de interesse</label
+                  >
+                  <div class="relative">
+                    <select
+                      id="treatment"
+                      class="custom-input custom-select w-full px-4 py-2 !rounded-button pr-8"
+                      required
+                    >
+                      <option value="" disabled selected>
+                        Selecione um tratamento
+                      </option>
+                      <option value="limpeza">Limpeza de Pele</option>
+                      <option value="botox">Botox e Preenchimentos</option>
+                      <option value="laser">Depilação a Laser</option>
+                      <option value="harmonizacao">Harmonização Facial</option>
+                      <option value="emagrecimento">
+                        Emagrecimento Estético
+                      </option>
+                      <option value="rejuvenescimento">
+                        Rejuvenescimento Facial
+                      </option>
+                      <option value="outro">Outro</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox" required />
+                    <span class="text-sm text-gray-600"
+                      >Concordo em receber comunicações da Essenza Estética
+                      Avançada</span
+                    >
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-primary text-white py-3 !rounded-button whitespace-nowrap hover:bg-opacity-90 transition-all duration-300 font-medium"
+                >
+                  Quero agendar
+                </button>
+              </form>
+            </div>
+
+            <!-- Image Column -->
+            <div class="relative fade-in">
+              <div
+                class="absolute inset-0"
+                style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20beauty%20clinic%20interior%2C%20elegant%20spa%20reception%20area%2C%20soft%20lighting%2C%20rose%20gold%20accents%2C%20white%20and%20nude%20color%20palette%2C%20modern%20aesthetic%20clinic%2C%20high-end%20beauty%20salon&width=800&height=1000&seq=19&orientation=portrait'); background-size: cover; background-position: center;"
+              ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/50 mix-blend-multiply"
+              ></div>
+              <div
+                class="relative h-full flex flex-col justify-center p-8 text-white"
+              >
+                <h3 class="text-2xl font-bold mb-4">
+                  Por que escolher a Essenza?
+                </h3>
+                <ul class="space-y-4">
+                  <li class="flex items-start">
+                    <i class="ri-check-line text-white mr-2 mt-1"></i>
+                    <span>Profissionais altamente qualificados</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="ri-check-line text-white mr-2 mt-1"></i>
+                    <span>Tecnologia de ponta em todos os tratamentos</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="ri-check-line text-white mr-2 mt-1"></i>
+                    <span>Ambiente luxuoso e acolhedor</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="ri-check-line text-white mr-2 mt-1"></i>
+                    <span>Protocolos personalizados para cada cliente</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="ri-check-line text-white mr-2 mt-1"></i>
+                    <span>Resultados comprovados e duradouros</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">
+            Localização e Contato
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Estamos localizados em uma região privilegiada, com fácil acesso e
+            estacionamento. Venha nos visitar!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Map Column -->
+          <div
+            class="lg:col-span-2 h-96 rounded-lg overflow-hidden shadow-md fade-in"
+          >
+            <div class="w-full h-full relative">
+              <img
+                src="https://public.readdy.ai/gen_page/map_placeholder_1280x720.png"
+                alt="Mapa"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white p-3 rounded-lg shadow-md"
+              >
+                <p class="text-sm font-medium text-gray-900">
+                  Essenza Estética Avançada
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Info Column -->
+          <div class="bg-white p-8 rounded-lg shadow-md fade-in">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">
+              Informações de Contato
+            </h3>
+
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div
+                  class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center mr-4 mt-1"
+                >
+                  <i class="ri-map-pin-line text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900 mb-1">Endereço</h4>
+                  <p class="text-gray-600">
+                    Av. Paulista, 1000 - Bela Vista<br />São Paulo - SP,
+                    01310-100
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div
+                  class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center mr-4 mt-1"
+                >
+                  <i class="ri-time-line text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900 mb-1">
+                    Horário de Funcionamento
+                  </h4>
+                  <p class="text-gray-600">
+                    Segunda a Sexta: 9h às 20h<br />Sábado: 9h às 18h
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div
+                  class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center mr-4 mt-1"
+                >
+                  <i class="ri-phone-line text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900 mb-1">Telefone</h4>
+                  <p class="text-gray-600">(11) 3456-7890</p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div
+                  class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center mr-4 mt-1"
+                >
+                  <i class="ri-mail-line text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900 mb-1">E-mail</h4>
+                  <p class="text-gray-600">contato@essenzaestetica.com.br</p>
+                </div>
+              </div>
+
+              <div class="pt-4">
+                <a
+                  href="https://wa.me/5511987654321"
+                  class="flex items-center justify-center bg-primary text-white py-3 !rounded-button whitespace-nowrap hover:bg-opacity-90 transition-all duration-300 font-medium"
+                >
+                  <i class="ri-whatsapp-line mr-2"></i>
+                  Fale conosco pelo WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+      <div class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <!-- Column 1 -->
+          <div>
+            <a
+              href="#"
+              class="text-3xl font-['Pacifico'] text-primary mb-6 inline-block"
+              >Essenza</a
+            >
+            <p class="text-gray-400 mb-6">
+              Cuidar da sua beleza é a nossa especialidade. Combinamos
+              tecnologia avançada e expertise profissional para resultados
+              excepcionais.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+              >
+                <i class="ri-instagram-line"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+              >
+                <i class="ri-facebook-line"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors duration-300"
+              >
+                <i class="ri-youtube-line"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <h3 class="text-lg font-bold mb-6">Links Rápidos</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#home"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Início</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#treatments"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Tratamentos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#results"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Resultados</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#team"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Equipe</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#booking"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Agendamento</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Contato</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <h3 class="text-lg font-bold mb-6">Tratamentos</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Limpeza de Pele</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Botox e Preenchimentos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Depilação a Laser</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Harmonização Facial</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Emagrecimento Estético</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-primary transition-colors duration-300"
+                  >Rejuvenescimento Facial</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 4 -->
+          <div>
+            <h3 class="text-lg font-bold mb-6">Newsletter</h3>
+            <p class="text-gray-400 mb-4">
+              Receba novidades, promoções e dicas de beleza diretamente no seu
+              e-mail.
+            </p>
+            <form class="mb-4">
+              <div class="flex">
+                <input
+                  type="email"
+                  placeholder="Seu e-mail"
+                  class="bg-gray-800 border-none text-white px-4 py-2 !rounded-l-button w-full focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                <button
+                  type="submit"
+                  class="bg-primary text-white px-4 !rounded-r-button whitespace-nowrap hover:bg-opacity-90 transition-all duration-300"
+                >
+                  Assinar
+                </button>
+              </div>
+            </form>
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-visa-fill text-gray-400 ri-lg"></i>
+              </div>
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-mastercard-fill text-gray-400 ri-lg"></i>
+              </div>
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-paypal-fill text-gray-400 ri-lg"></i>
+              </div>
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-bank-card-fill text-gray-400 ri-lg"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm mb-4 md:mb-0">
+              &copy; 2025 Essenza Estética Avançada. Todos os direitos
+              reservados.
+            </p>
+            <div class="flex space-x-6">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-primary text-sm transition-colors duration-300"
+                >Política de Privacidade</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-primary text-sm transition-colors duration-300"
+                >Termos de Uso</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-primary text-sm transition-colors duration-300"
+                >Mapa do Site</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a
+      href="https://wa.me/5511987654321"
+      class="whatsapp-button w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg"
+    >
+      <i class="ri-whatsapp-line text-white ri-2x"></i>
+    </a>
+
+    <script id="header-scroll">
+      document.addEventListener("DOMContentLoaded", function () {
+        const header = document.getElementById("header");
+        const headerLinks = header.querySelectorAll("a");
+
+        window.addEventListener("scroll", function () {
+          if (window.scrollY > 50) {
+            header.classList.add("header-scrolled");
+            headerLinks.forEach((link) => {
+              if (!link.classList.contains("bg-primary")) {
+                link.classList.remove("text-white");
+                link.classList.add("text-gray-800");
+              }
+            });
+          } else {
+            header.classList.remove("header-scrolled");
+            headerLinks.forEach((link) => {
+              if (!link.classList.contains("bg-primary")) {
+                link.classList.remove("text-gray-800");
+                link.classList.add("text-white");
+              }
+            });
+          }
+        });
+      });
+    </script>
+
+    <script id="mobile-menu-toggle">
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        mobileMenuButton.addEventListener("click", function () {
+          mobileMenu.classList.toggle("hidden");
+
+          if (!mobileMenu.classList.contains("hidden")) {
+            mobileMenuButton.innerHTML = '<i class="ri-close-line ri-2x"></i>';
+          } else {
+            mobileMenuButton.innerHTML = '<i class="ri-menu-line ri-2x"></i>';
+          }
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll("a");
+        mobileMenuLinks.forEach((link) => {
+          link.addEventListener("click", function () {
+            mobileMenu.classList.add("hidden");
+            mobileMenuButton.innerHTML = '<i class="ri-menu-line ri-2x"></i>';
+          });
+        });
+      });
+    </script>
+
+    <script id="before-after-slider">
+      document.addEventListener("DOMContentLoaded", function () {
+        const sliders = document.querySelectorAll(".before-after-slider");
+
+        sliders.forEach((slider) => {
+          const handle = slider.querySelector(".slider-handle");
+          const after = slider.querySelector(".after");
+          let isDragging = false;
+
+          const updateSlider = (x) => {
+            const sliderRect = slider.getBoundingClientRect();
+            const percentage = ((x - sliderRect.left) / sliderRect.width) * 100;
+            const clampedPercentage = Math.max(0, Math.min(100, percentage));
+
+            handle.style.left = `${clampedPercentage}%`;
+            after.style.clipPath = `polygon(${clampedPercentage}% 0, 100% 0, 100% 100%, ${clampedPercentage}% 100%)`;
+          };
+
+          const startDrag = (e) => {
+            isDragging = true;
+            updateSlider(e.type === "touchstart" ? e.touches[0].clientX : e.clientX);
+            e.preventDefault();
+          };
+
+          const stopDrag = () => {
+            isDragging = false;
+          };
+
+          const drag = (e) => {
+            if (!isDragging) return;
+            updateSlider(e.type === "touchmove" ? e.touches[0].clientX : e.clientX);
+            e.preventDefault();
+          };
+
+          handle.addEventListener("mousedown", startDrag);
+          handle.addEventListener("touchstart", startDrag);
+
+          document.addEventListener("mousemove", drag);
+          document.addEventListener("touchmove", drag);
+
+          document.addEventListener("mouseup", stopDrag);
+          document.addEventListener("touchend", stopDrag);
+        });
+      });
+    </script>
+
+    <script id="booking-form">
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("booking-form");
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get form values
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const phone = document.getElementById("phone").value;
+          const treatment = document.getElementById("treatment").value;
+
+          // Here you would normally send the data to a server
+          // For this example, we'll just show an alert
+          alert(
+            `Obrigado, ${name}! Sua solicitação de agendamento para ${treatment} foi recebida. Entraremos em contato em breve através do telefone ${phone} ou e-mail ${email}.`,
+          );
+
+          // Reset form
+          form.reset();
+        });
+      });
+    </script>
+
+    <script id="scroll-animations">
+      document.addEventListener("DOMContentLoaded", function () {
+        const fadeElements = document.querySelectorAll(".fade-in");
+
+        const fadeInOnScroll = () => {
+          fadeElements.forEach((element) => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+
+            if (elementTop < window.innerHeight - elementVisible) {
+              element.classList.add("visible");
+            }
+          });
+        };
+
+        // Initial check
+        fadeInOnScroll();
+
+        // Check on scroll
+        window.addEventListener("scroll", fadeInOnScroll);
+      });
+    </script>
+
+    <script id="smooth-scroll">
+      document.addEventListener("DOMContentLoaded", function () {
+        const links = document.querySelectorAll('a[href^="#"]');
+
+        links.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              const headerHeight = document.getElementById("header").offsetHeight;
+              const targetPosition =
+                targetElement.getBoundingClientRect().top +
+                window.pageYOffset -
+                headerHeight;
+
+              window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
